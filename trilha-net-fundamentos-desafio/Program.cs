@@ -1,0 +1,60 @@
+﻿using System.Diagnostics;
+using trilha_net_fundamentos_desafio.Models;
+
+//Coloca o encondig para UTF8 para exibir acentuação correta no terminal
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+decimal precoInicial = 0;
+decimal precoPorHora = 0;
+
+Console.WriteLine("Seja bem vindo ao sistema de estacionamento!\n" +
+    "Digite o preço inicial");
+precoInicial = Convert.ToDecimal(Console.ReadLine());
+
+Console.WriteLine("Agora digite o preço por hora: ");
+precoPorHora = Convert.ToDecimal(Console.ReadLine());
+
+//Instacia a classe Estacionamento, já com os valores obtidos anteriormente
+Estacionamento es = new Estacionamento(precoInicial, precoPorHora);
+
+string opcao = string.Empty;
+bool exibirMenu = true;
+
+//Realizar o loop do menu
+while (exibirMenu)
+{
+    Console.Clear();
+    Console.WriteLine("Digite a sua opção");
+    Console.WriteLine("1 - Entrada de veículo");
+    Console.WriteLine("2 - Saída de veículo");
+    Console.WriteLine("3 - Lista Veículos");
+    Console.WriteLine("4 - Encerrar");
+
+    switch(Console.ReadLine())
+    {
+        case "1":
+            es.AdicionarVeiculo();
+            break;
+
+        case "2":
+            es.RemoverVeiculo();
+            break;
+
+        case "3":
+            es.ListarVeiculos();
+            break;
+
+        case "4":
+            exibirMenu = false;
+            break;
+
+        default:
+            Console.WriteLine("Opção invalida");
+            break;
+    }
+
+    Console.WriteLine("Pressione uma telca para continuar");
+    Console.ReadLine();
+}
+
+Console.WriteLine("O programa se encerrou");

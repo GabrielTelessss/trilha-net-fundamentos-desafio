@@ -1,0 +1,31 @@
+# Arquivos e pastas do Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Logs
+*.log
+Logs/
+
+# VS Code
+.vscode/
+
+# Rider / JetBrains
+.idea/
+
+# Pacotes NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
